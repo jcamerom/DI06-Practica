@@ -56,4 +56,28 @@ describe('CalculadoraService', () => {
     //Como no devuelve nada el método, nos dará error
     expect(resultado).toBe(7);
   });
+
+  it('Debe reconocer la llamada a sumarService', () => {
+    const spy = spyOn(service, 'sumarService');
+
+    expect(service.sumarService).toHaveBeenCalled;
+
+    service.sumarService(2, 3);
+    expect(service.sumarService).toHaveBeenCalledWith(2, 3);
+  });
+
+  it('sumarService debe realizar correctamente la operación', ()=> {
+    const resultado = service.sumarService(2, 3);
+
+    expect(resultado).toBe(5);
+  })
+
+  it('sumarService puede ser mockeado', ()=> {
+    const mockResult = 7;
+
+    spyOn(service, 'sumarService').and.returnValue(5);
+
+    expect(service.sumarService(3,4)).toBe(5);
+  })
+
 });
